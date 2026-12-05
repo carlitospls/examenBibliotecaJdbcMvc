@@ -1,6 +1,6 @@
 package es.daw.bibliotecajdbc.service;
 
-import es.daw.bibliotecajdbc.exception.DemasiadosEjemplaresException;
+import es.daw.bibliotecajdbc.exception.LimiteEjemplaresException;
 import es.daw.bibliotecajdbc.exception.IsbnDuplicadoException;
 import es.daw.bibliotecajdbc.exception.RecursoNoEncontradoException;
 import es.daw.bibliotecajdbc.exception.SinEjemplaresException;
@@ -46,10 +46,10 @@ public class LibroService {
         Comparator<Libro> comparador;
         if ("titulo".equals(orden)) {
             comparador = Comparator.comparing(Libro::getTitulo);
-        } else if ("fecha_publicacion".equals(orden)) {
-            comparador = Comparator.comparing(Libro::getFechaPublicacion).reversed();
+        } else if ("ejemplares".equals(orden)) {
+            comparador = Comparator.comparing(Libro::getEjemplares).reversed().thenComparing(Libro::getTitulo);
         } else {
-            comparador = Comparator.comparing(Libro::getEjemplares);
+            comparador = Comparator.comparing(Libro::getFechaPublicacion).reversed().thenComparing(Libro::getTitulo);
         }
 
         // Clásico: publicado hace más de 50 años
@@ -151,7 +151,7 @@ public class LibroService {
 //                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el libro con ISBN " + isbn));
 
         if (libro.getEjemplares() == 99) {
-            throw new DemasiadosEjemplaresException(libro.getTitulo());
+            throw new LimiteEjemplaresException(libro.getTitulo());
         }
 
         libro.setEjemplares(libro.getEjemplares() + 1);
