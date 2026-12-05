@@ -96,15 +96,19 @@
                     <td th:text="${l.autorNombre}">Autor</td>
                     <td th:text="${#temporals.format(l.fechaPublicacion, 'dd/MM/yyyy')}">01/01/2000</td>
 
-                    <!-- ejercicio 1 -->
-<!--                    <td th:text="${l.ejemplares}">0</td>-->
-
                     <!-- EJERCICIO 1 -->
 
-<!--                    <td th:text="${l.ejemplares == 0} ? 'Agotado' : ${l.ejemplares}">0</td>-->
+                    <!-- Con operador ternario  -->
+<!--                    <td th:text="${l.ejemplares == 0} ? 'Agotado' : (${l.ejemplares} == 99 ? 'Completo' : ${l.ejemplares})">0</td>-->
+
+                    <!-- Con th:switch solo compara por igualdad, así que no admite >=-->
+                    <td th:switch="${l.ejemplares}">
+                        <span th:case="0">Agotado</span>
+                        <span th:case="99">Completo</span>
+                        <span th:case="*" th:text="${l.ejemplares}">0</span>
+                    </td>
 
 
-                    
 
 
                     <td>
@@ -132,8 +136,8 @@
                     </td>
                     <td>
                         <form th:action="@{/libros/devolver/{isbn}(isbn=${l.isbn})}" method="post">
-                            <button type="submit" class="btn btn-primary btn-sm" title="Prestar">
-                                <i class="bi bi-box-arrow-right"></i>
+                            <button type="submit" class="btn btn-secondary" title="Devolver">
+                                <i class="bi-box-arrow-in-left " ></i>
                             </button>
                         </form>
                     </td>
