@@ -3,7 +3,7 @@ package es.daw.bibliotecajdbc.controller;
 import es.daw.bibliotecajdbc.dto.AutorDto;
 import es.daw.bibliotecajdbc.dto.FiltroLibrosDto;
 import es.daw.bibliotecajdbc.dto.LibroDto;
-import es.daw.bibliotecajdbc.exception.DemasiadosEjemplaresException;
+import es.daw.bibliotecajdbc.exception.LimiteEjemplaresException;
 import es.daw.bibliotecajdbc.exception.IsbnDuplicadoException;
 import es.daw.bibliotecajdbc.exception.SinEjemplaresException;
 import es.daw.bibliotecajdbc.mapper.AutorMapper;
@@ -144,9 +144,9 @@ public class LibroController {
         try {
             Libro libro = libroService.devolver(isbn);
             redirectAttributes.addFlashAttribute("mensaje",
-                    "Libro " + libro.getTitulo() + " devuelto. Quedan "
+                    "Libro " + libro.getTitulo() + " devuelto. Ahora hay "
                             + libro.getEjemplares() + " ejemplares");
-        } catch (DemasiadosEjemplaresException e) {
+        } catch (LimiteEjemplaresException e) {
             // Regla de negocio incumplida: aviso en el listado, no página de error
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
